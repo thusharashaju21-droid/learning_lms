@@ -1,28 +1,19 @@
 from django.db import models
+
 from django.contrib.auth.models import AbstractUser
 from django.db.models.signals import post_save
 from django.core.mail import send_mail
 
-# Create your models here.
-
-
 class User(AbstractUser):
 
+    phone = models.CharField(max_length=12,unique=True)
+
     ROLE_CHOICES = (
-
-        ('TRAINER', 'Trainer'),
-        ('STUDENT', 'Student'),
-
+        ("trainer","trainer"),
+        ("student","student")
     )
 
-    phone = models.CharField(max_length=15, unique=True)
-
-    role = models.CharField(max_length=20,choices=ROLE_CHOICES,default='STUDENT')
-
-    def __str__(self):
-
-        return self.username
-
+    role = models.CharField(max_length=50,choices=ROLE_CHOICES,default="student")
 
 class TrainerProfile(models.Model):
 
@@ -42,11 +33,8 @@ class TrainerProfile(models.Model):
 
     updated_at = models.DateTimeField(auto_now_add=True)
 
-
     def __str__(self):
-
-        return self.user.username
-
+        return self.trainer
 
 class StudentProfile(models.Model):
 
@@ -67,7 +55,7 @@ class StudentProfile(models.Model):
     updated_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.user.username
+        return self.student
 
 def create_trainer_profile(sender,instance,created,*args,**kwargs):
 
@@ -91,10 +79,9 @@ def send_invtation_mail(sender,instance,created,*args,**kwargs):
 
         send_mail(
             "Account creation confirmation",
-            "You have successfully created your account in develop_lms",
+            "You have successfully created your account in learnova",
             "thusharashaju21@gmail.com",
             ["soorajd683@gmail.com"],
         )
 
 post_save.connect(send_invtation_mail,sender=User)
-    
