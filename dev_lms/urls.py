@@ -28,4 +28,10 @@ urlpatterns = [
 
     #units
     path("units/",include("units.urls")),
+
+    #chapter
+    path("chapter/",include("chapter.urls")),
+
+    #admission
+    path("admission/",include("admission.urls")),
 ]
