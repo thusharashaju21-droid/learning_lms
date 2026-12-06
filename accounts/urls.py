@@ -4,6 +4,7 @@ from django.urls import path
 from accounts.views import TrainerCreateView,StudentCreateView
 from accounts.views import TrainerProfileUpdateView,TrainerprofileGetView
 from rest_framework.authtoken.views import ObtainAuthToken
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
 
@@ -21,6 +22,10 @@ urlpatterns = [
 
     #trainer profile detailing
     path("trainer/profile/me/",TrainerprofileGetView.as_view()),
+
+    path('jwt/token/', TokenObtainPairView.as_view()),
+    path('jwt/token/refresh/', TokenRefreshView.as_view()),
+
 
   
 ]

@@ -34,4 +34,7 @@ urlpatterns = [
 
     #admission
     path("admission/",include("admission.urls")),
+
+    #review
+    path("review/",include("review.urls")),
 ]
