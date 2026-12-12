@@ -1,81 +1,106 @@
 # 🎓 Learning Management System (LMS)
 
-A REST API-based **Learning Management System (LMS)** developed using Django REST Framework. This project provides APIs for managing users, courses, trainers, students, and course modules.
+A REST API-based Learning Management System developed using **Python, Django, and Django REST Framework**.
 
-## 🚀 Features
+This project provides backend functionality to manage trainers, students, courses, modules, lessons, enrollments, and course reviews.
 
-- 👤 Custom User Management
-- 🎓 Student Registration
-- 👨‍🏫 Trainer Registration
-- 🔐 Token Authentication
-- 📚 Course Management
-- 📖 Course Module Management
-- 👥 Role-Based Permissions
-- 🖼️ Course Cover Image Upload
-- 🔄 CRUD Operations
-- 🗄️ Database Management
+---
+
+## 🚀 Project Overview
+
+The Learning Management System is designed to simplify online learning management through RESTful APIs.
+
+It supports different user roles, secure authentication, course management, and student learning activities.
+
+## ✨ Key Features
+
+- Custom User Model
+- Student and Trainer Registration
+- Token Authentication
+- JWT Authentication
+- Role-Based Permissions
+- Course Management
+- Module Management
+- Lesson Management
+- Student Enrollment
+- Course Review and Rating
+- Task Management
+- CRUD Operations
+- Database Relationships
 
 ## 🛠️ Technologies Used
 
-- Python
-- Django
-- Django REST Framework
-- SQLite
-- REST API
-- Postman
-- Git & GitHub
+| Technology | Purpose |
+|---|---|
+| Python | Programming Language |
+| Django | Backend Framework |
+| Django REST Framework | REST API Development |
+| SQLite | Database |
+| Simple JWT | JWT Authentication |
+| Postman | API Testing |
+| Git & GitHub | Version Control |
 
 ## 📂 Project Structure
 
 ```text
-dev_lms/
+learning_lms/
 │
 ├── accounts/
-│   ├── models.py
-│   ├── serializers.py
-│   ├── views.py
-│   └── urls.py
-│
 ├── subject/
-│   ├── models.py
-│   ├── serializers.py
-│   ├── views.py
-│   └── urls.py
-│
 ├── units/
-│   ├── models.py
-│   ├── serializers.py
-│   ├── views.py
-│   └── urls.py
+├── chapter/
+├── admission/
+├── review/
+├── works/
 │
 ├── dev_lms/
-│   ├── settings.py
-│   ├── urls.py
-│
-└── manage.py
+├── manage.py
+└── README.md
 ```
 
-## ⚙️ Installation
+## 🔐 Authentication & Authorization
 
-### 1. Clone the repository
+The project uses authentication and custom permissions to protect API endpoints.
+
+- Token Authentication
+- JWT Authentication
+- Custom User Model
+- Role-Based Access Control
+- Trainer and Student Permissions
+
+## 🔄 API Operations
+
+The APIs support standard HTTP methods:
+
+| Method | Operation |
+|---|---|
+| GET | Retrieve Data |
+| POST | Create Data |
+| PUT | Update Data |
+| PATCH | Partial Update |
+| DELETE | Delete Data |
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/thusharashaju21-droid/learning_lms.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Folder
 
 ```bash
 cd learning_lms
 ```
 
-### 3. Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv lms_env
 ```
 
-### 4. Activate the virtual environment
+### 4. Activate Virtual Environment
 
 **Windows:**
 
@@ -83,53 +108,60 @@ python -m venv lms_env
 lms_env\Scripts\activate
 ```
 
-### 5. Install dependencies
+### 5. Install Dependencies
 
 ```bash
-pip install django djangorestframework
+python -m pip install -r requirements.txt
 ```
 
-### 6. Run migrations
+### 6. Apply Migrations
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 7. Run the development server
+### 7. Run the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Server URL:
+The development server will be available at:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-## 🔑 Authentication
+## 🧪 API Testing
 
-This project uses Token Authentication.
+APIs can be tested using:
 
-Include the token in request headers:
+- Postman
+- VS Code REST Client
 
-```http
-Authorization: Token your_token_here
-```
+## 📚 Key Learnings
 
-## 📡 API Testing
+Through this project, I gained practical experience in:
 
-APIs are tested using **Postman** and VS Code REST Client.
+- Django REST API Development
+- Custom User Model Implementation
+- Authentication and Authorization
+- Custom Permissions
+- Django ORM
+- Database Relationships
+- CRUD Operations
+- API Testing
 
 ## 👩‍💻 Developer
 
 **Thushara V S**
 
-Python Full Stack Developer | Django REST Framework
+Python Full Stack Developer
 
-GitHub: [thusharashaju21-droid](https://github.com/thusharashaju21-droid)
+- GitHub: [thusharashaju21-droid](https://github.com/thusharashaju21-droid)
+- LinkedIn: [Thushara VS](https://linkedin.com/in/thushara-vs-)
 
 ---
 
-⭐ Developed as a Python Django REST Framework project.
+⭐ If you find this project interesting, feel free to explore the repository!
