@@ -37,4 +37,7 @@ urlpatterns = [
 
     #review
     path("review/",include("review.urls")),
+
+    #works
+    path("works/",include("works.urls")),
 ]
